@@ -1,0 +1,85 @@
+@startuml
+skinparam usecase {
+  BackgroundColor #f9fbff
+  BorderColor #0d3d63
+  ArrowColor #5b5b5b
+}
+left to right direction
+
+actor "系统管理员" as Admin
+actor "部门主管" as Manager
+actor "普通员工" as Employee
+actor "维修人员" as Repairer
+actor "稽查/投诉处理人员" as Inspector
+
+usecase "人力职位维护" as UC1
+usecase "发起投诉" as UC2
+usecase "发起晋升申请" as UC3
+usecase "处理投诉" as UC4
+usecase "审批中心" as UC5
+usecase "审批报废单" as UC6
+usecase "审批申购单" as UC7
+usecase "审批维修单" as UC8
+usecase "审批领用单" as UC9
+usecase "巡检安防资产" as UC10
+usecase "我的维修任务" as UC11
+usecase "投诉与晋升处理" as UC12
+usecase "接单维修" as UC13
+usecase "提交投诉" as UC14
+usecase "提交晋升投票" as UC15
+usecase "查看个人档案" as UC16
+usecase "查看仪表盘" as UC17
+usecase "查看待办中心" as UC18
+usecase "查看系统日志" as UC19
+usecase "查看资产台账" as UC20
+usecase "查看资产档案" as UC21
+usecase "查看部门资产与预约" as UC22
+usecase "用户管理" as UC23
+usecase "维修结果反馈" as UC24
+usecase "角色权限维护" as UC25
+usecase "资产全生命周期维护" as UC26
+usecase "资产报修" as UC27
+usecase "资产报废申请" as UC28
+usecase "资产申购" as UC29
+usecase "资产领用" as UC30
+usecase "资源预约" as UC31
+usecase "部门管理" as UC32
+
+Admin --> UC23
+Admin --> UC25
+Admin --> UC32
+Admin --> UC26
+Admin --> UC1
+Admin --> UC19
+Admin --> UC5
+Admin --> UC12
+
+Manager --> UC7
+Manager --> UC9
+Manager --> UC8
+Manager --> UC6
+Manager --> UC22
+Manager --> UC18
+Manager --> UC2
+Manager --> UC15
+
+Employee --> UC29
+Employee --> UC30
+Employee --> UC27
+Employee --> UC28
+Employee --> UC31
+Employee --> UC20
+Employee --> UC16
+Employee --> UC14
+Employee --> UC3
+
+Repairer --> UC13
+Repairer --> UC11
+Repairer --> UC24
+Repairer --> UC21
+
+Inspector --> UC4
+Inspector --> UC10
+Inspector --> UC17
+
+@enduml

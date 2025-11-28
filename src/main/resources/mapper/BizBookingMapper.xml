@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartparkassetmanagementsystem.mapper.BizBookingMapper">
+
+    <!-- 统计冲突的预约数量 -->
+    <select id="countConflictingBookings" resultType="int">
+        SELECT COUNT(*)
+        FROM biz_booking
+        WHERE asset_id = #{assetId}
+          AND status = 1
+          AND (
+            (start_time &lt;= #{startTime} AND end_time &gt; #{startTime})
+            OR (start_time &lt; #{endTime} AND end_time &gt;= #{endTime})
+            OR (start_time &gt;= #{startTime} AND end_time &lt;= #{endTime})
+          )
+    </select>
+
+    <!-- 根据时间范围查询预约数据 -->
+    <select id="selectBookingsBetween" resultType="com.smartparkassetmanagementsystem.entity.BizBooking">
+        SELECT *
+        FROM biz_booking
+        WHERE status = 1
+          AND start_time &lt; #{endTime}
+          AND end_time &gt; #{startTime}
+        ORDER BY start_time ASC
+    </select>
+
+</mapper>
+

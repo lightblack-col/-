@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>智慧资产管理 · 移动端</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>智慧资产管理</h1>
+      <div class="user-block" id="userBlock">您好</div>
+    </header>
+
+    <main class="app-main">
+      <section class="section-card quick-section">
+        <h2 class="section-title">快捷入口</h2>
+        <div class="quick-grid" id="quickGrid">
+          <button class="quick-item" data-link="/#/asset/list">
+            <span class="icon">📦</span>
+            <span class="label">资产列表</span>
+          </button>
+          <button class="quick-item" data-link="/#/workflow/approval">
+            <span class="icon">✅</span>
+            <span class="label">审批中心</span>
+          </button>
+          <button class="quick-item" data-link="/#/booking/calendar">
+            <span class="icon">🗓️</span>
+            <span class="label">预约日历</span>
+          </button>
+          <button class="quick-item" data-link="/#/complaint">
+            <span class="icon">📨</span>
+            <span class="label">投诉通道</span>
+          </button>
+          <button class="quick-item" data-link="/#/promotion">
+            <span class="icon">🚀</span>
+            <span class="label">晋升通道</span>
+          </button>
+          <button class="quick-item" data-link="/#/asset/ledger">
+            <span class="icon">📊</span>
+            <span class="label">资产台账</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-title">
+          <h2>资产概览</h2>
+          <button class="action-link" id="refreshBtn">刷新</button>
+        </div>
+        <div class="metrics-grid" id="metricsGrid">
+          <div class="metric-card">
+            <div class="metric-label">资产总数</div>
+            <div class="metric-value" data-field="total">--</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">在用资产</div>
+            <div class="metric-value" data-field="active">--</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">闲置资产</div>
+            <div class="metric-value" data-field="idle">--</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">维保中</div>
+            <div class="metric-value" data-field="repairing">--</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-title">
+          <h2>审批待办</h2>
+          <a class="action-link" href="/#/workflow/approval">处理</a>
+        </div>
+        <ul class="todo-list" id="approvalList">
+          <li class="empty">暂无审批，请稍后刷新</li>
+        </ul>
+      </section>
+
+      <section class="section-card">
+        <div class="section-title">
+          <h2>待办事项</h2>
+          <a class="action-link" href="/#/todo-center">更多</a>
+        </div>
+        <ul class="todo-list" id="todoList">
+          <li class="empty">暂无待办，保持高效~</li>
+        </ul>
+      </section>
+
+      <section class="section-card">
+        <div class="section-title">
+          <h2>资产动态</h2>
+          <a class="action-link" href="/#/asset/ledger">资产台账</a>
+        </div>
+        <ul class="asset-list" id="assetList">
+          <li class="empty">暂无最新动态</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>
+
